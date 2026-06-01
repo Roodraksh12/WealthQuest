@@ -1,4 +1,6 @@
 import React from 'react';
+import { NavLink } from 'react-router-dom';
+import { LayoutDashboard, Vault as VaultIcon, Beaker, Users, Settings } from 'lucide-react';
 import './components.css';
 
 export function Sidebar() {
@@ -8,23 +10,23 @@ export function Sidebar() {
         Arth<span>Shala</span>
       </div>
       <div className="nav-menu">
-        <div className="nav-item active">
-          <span style={{fontSize: '1.2rem'}}>⊞</span> Desk
-        </div>
-        <div className="nav-item">
-          <span style={{fontSize: '1.2rem'}}>◎</span> The Vault
-        </div>
-        <div className="nav-item">
-          <span style={{fontSize: '1.2rem'}}>🧪</span> The Lab
-        </div>
-        <div className="nav-item">
-          <span style={{fontSize: '1.2rem'}}>👥</span> Squads
-        </div>
+        <NavLink to="/" className={({isActive}) => isActive ? "nav-item active" : "nav-item"} end>
+          <LayoutDashboard size={20} /> Desk
+        </NavLink>
+        <NavLink to="/vault" className={({isActive}) => isActive ? "nav-item active" : "nav-item"}>
+          <VaultIcon size={20} /> The Vault
+        </NavLink>
+        <NavLink to="/lab" className={({isActive}) => isActive ? "nav-item active" : "nav-item"}>
+          <Beaker size={20} /> The Lab
+        </NavLink>
+        <NavLink to="/squads" className={({isActive}) => isActive ? "nav-item active" : "nav-item"}>
+          <Users size={20} /> Squads
+        </NavLink>
       </div>
       
       <div style={{marginTop: 'auto'}}>
         <div className="nav-item">
-          <span style={{fontSize: '1.2rem'}}>⚙</span> Settings
+          <Settings size={20} /> Settings
         </div>
       </div>
     </div>
