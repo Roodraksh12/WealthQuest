@@ -1,32 +1,33 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Vault as VaultIcon, Beaker, Users, Settings } from 'lucide-react';
+import { LayoutDashboard, Wallet, LineChart, FileText, Settings } from 'lucide-react';
 import './components.css';
 
 export function Sidebar() {
   return (
     <div className="sidebar">
       <div className="sidebar-logo">
-        Arth<span>Shala</span>
+        <div style={{ width: '20px', height: '20px', backgroundColor: 'var(--color-text-main)', borderRadius: '2px' }}></div>
+        ArthShala OS
       </div>
       <div className="nav-menu">
         <NavLink to="/" className={({isActive}) => isActive ? "nav-item active" : "nav-item"} end>
-          <LayoutDashboard size={20} /> Desk
+          <LayoutDashboard size={18} /> Dashboard
         </NavLink>
-        <NavLink to="/vault" className={({isActive}) => isActive ? "nav-item active" : "nav-item"}>
-          <VaultIcon size={20} /> The Vault
+        <NavLink to="/portfolio" className={({isActive}) => isActive ? "nav-item active" : "nav-item"}>
+          <Wallet size={18} /> Portfolio & Assets
         </NavLink>
-        <NavLink to="/lab" className={({isActive}) => isActive ? "nav-item active" : "nav-item"}>
-          <Beaker size={20} /> The Lab
+        <NavLink to="/projections" className={({isActive}) => isActive ? "nav-item active" : "nav-item"}>
+          <LineChart size={18} /> Projections
         </NavLink>
-        <NavLink to="/squads" className={({isActive}) => isActive ? "nav-item active" : "nav-item"}>
-          <Users size={20} /> Squads
+        <NavLink to="/tax" className={({isActive}) => isActive ? "nav-item active" : "nav-item"}>
+          <FileText size={18} /> Tax Center
         </NavLink>
       </div>
       
       <div style={{marginTop: 'auto'}}>
         <div className="nav-item">
-          <Settings size={20} /> Settings
+          <Settings size={18} /> Settings
         </div>
       </div>
     </div>
